@@ -1,0 +1,16 @@
+{
+  "name": "research-report-ai",
+  "version": "1.0.0",
+  "description": "Offline AI Research Report Writing Assistant",
+  "main": "frontend/js/app.js",
+  "scripts": {
+    "start": "python backend/main.py",
+    "download-models": "python scripts/download_models.py",
+    "docker-build": "docker-compose build",
+    "docker-up": "docker-compose up",
+    "docker-down": "docker-compose down"
+  },
+  "keywords": ["ai", "research", "offline", "writing", "assistant"],
+  "author": "",
+  "license": "MIT"
+}

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research Report AI Assistant - Offline Writing Tool</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <h2>📝 ResearchAI</h2>
+                <p>Offline Assistant</p>
+            </div>
+            
+            <div class="format-section">
+                <h3>Report Format</h3>
+                <select id="formatSelect" class="format-select">
+                    <option value="academic">📚 Academic Paper (IMRaD)</option>
+                    <option value="technical">⚙️ Technical Report</option>
+                    <option value="summary">📊 Executive Summary</option>
+                </select>
+            </div>
+            
+            <div class="actions-section">
+                <button id="generateBtn" class="btn-primary">
+                    ✨ Generate Full Report
+                </button>
+                <button id="analyzeBtn" class="btn-secondary">
+                    📊 Analyze Writing Style
+                </button>
+                <button id="clearBtn" class="btn-danger">
+                    🗑️ Clear Editor
+                </button>
+            </div>
+            
+            <div class="stats-section">
+                <h3>Document Stats</h3>
+                <div class="stat-item">
+                    <span>📝 Words:</span>
+                    <span id="wordCount">0</span>
+                </div>
+                <div class="stat-item">
+                    <span>📄 Characters:</span>
+                    <span id="charCount">0</span>
+                </div>
+                <div class="stat-item">
+                    <span>💬 Sentences:</span>
+                    <span id="sentenceCount">0</span>
+                </div>
+                <div class="stat-item">
+                    <span>📖 Paragraphs:</span>
+                    <span id="paragraphCount">0</span>
+                </div>
+            </div>
+            
+            <div class="status-section">
+                <div class="status-indicator" id="modelStatus">
+                    <span class="status-dot"></span>
+                    <span>Initializing...</span>
+                </div>
+                <div class="correction-count">
+                    🔧 Corrections: <span id="correctionCount">0</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Editor Area -->
+        <div class="main-content">
+            <div class="editor-toolbar">
+                <div class="toolbar-buttons">
+                    <button id="boldBtn" title="Bold (Ctrl+B)">B</button>
+                    <button id="italicBtn" title="Italic (Ctrl+I)">I</button>
+                    <button id="underlineBtn" title="Underline (Ctrl+U)">U</button>
+                    <span class="separator"></span>
+                    <button id="spellCheckBtn" title="Check Spelling (Ctrl+Shift+G)">🔍 Spell Check</button>
+                    <button id="autoCompleteBtn" title="Enable Autocomplete">✨ Autocomplete</button>
+                    <button id="saveBtn" title="Save (Ctrl+S)">💾 Save</button>
+                </div>
+                <div class="view-options">
+                    <label>
+                        <input type="checkbox" id="autoCorrectToggle" checked>
+                        Auto-correct
+                    </label>
+                    <label>
+                        <input type="checkbox" id="autoCompleteToggle" checked>
+                        Live Suggestions
+                    </label>
+                </div>
+            </div>
+            
+            <div class="editor-container">
+                <textarea id="reportText" 
+                          placeholder="Start writing your research report here...&#10;&#10;The AI will:&#10;• Suggest completions as you type&#10;• Check grammar and spelling&#10;• Learn from your corrections&#10;• Adapt to your writing style&#10;&#10;Tips:&#10;• Press Tab to accept suggestions&#10;• Click on underlined words to correct&#10;• Use Ctrl+Shift+G for grammar check&#10;• Use Ctrl+Shift+S for style analysis"
+                          spellcheck="false"></textarea>
+                
+                <div class="suggestions-panel">
+                    <div class="panel-tabs">
+                        <button class="tab-btn active" data-tab="suggestions">💡 Suggestions</button>
+                        <button class="tab-btn" data-tab="grammar">🔧 Grammar</button>
+                        <button class="tab-btn" data-tab="style">🎨 Style Tips</button>
+                    </div>
+                    
+                    <div class="panel-content">
+                        <div id="suggestionsTab" class="tab-content active">
+                            <div id="wordSuggestions" class="suggestions-list">
+                                <div class="placeholder">Start typing to see suggestions...</div>
+                            </div>
+                        </div>
+                        
+                        <div id="grammarTab" class="tab-content">
+                            <div id="grammarSuggestions" class="grammar-list">
+                                <div class="placeholder">No grammar issues detected</div>
+                            </div>
+                        </div>
+                        
+                        <div id="styleTab" class="tab-content">
+                            <div id="styleTips" class="style-tips-list">
+                                <div class="placeholder">Write more to see style analysis</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="status-bar">
+                <div id="cursorPosition">Line: 1, Col: 1</div>
+                <div id="lastSaved">Last saved: Just now</div>
+                <div id="aiStatus">🤖 AI Active</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+    
+    <script src="js/modelLoader.js"></script>
+    <script src="js/spellcheck.js"></script>
+    <script src="js/autocomplete.js"></script>
+    <script src="js/trainingManager.js"></script>
+    <script src="js/editor.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
